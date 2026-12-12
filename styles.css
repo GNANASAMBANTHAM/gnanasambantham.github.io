@@ -364,77 +364,231 @@ a {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Hero */
+/* Hero Bento Showcase */
 .hero {
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.75rem) clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  padding-block: clamp(1.25rem, 0.9rem + 1.5vw, 2rem) clamp(2rem, 1.6rem + 1.8vw, 3rem);
 }
 
-.hero-layout {
+.hero-shell {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  align-items: center;
+  gap: clamp(1.35rem, 1rem + 1.2vw, 1.85rem);
 }
 
-@media (min-width: 56rem) {
-  .hero-layout {
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 3.5rem;
-  }
-}
-
-.hero-content {
+.hero-top {
   min-inline-size: 0;
 }
 
 .hero-kicker {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--rose-accent);
-  letter-spacing: 0.02em;
-  margin-block-end: 0.9rem;
+  letter-spacing: 0.03em;
+  margin-block-end: 0.7rem;
 }
 
-.hero-content h1 {
-  font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.35rem);
+.hero-top h1 {
+  max-inline-size: 21ch;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  margin-block-end: 1.15rem;
+  margin-block-end: 1.25rem;
 }
 
 .accent-phrase {
   color: var(--accent);
 }
 
-.hero-bio {
-  max-inline-size: 58ch;
-  font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.12rem);
-  color: var(--text-secondary);
-  margin-block-end: 1.75rem;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-block-end: 1.5rem;
+  gap: 0.65rem;
+}
+
+.hero-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 46rem) {
+  .hero-bento {
+    grid-template-columns: minmax(15.5rem, 0.82fr) 1.18fr;
+    gap: 1.2rem;
+  }
+}
+
+@media (min-width: 58rem) {
+  .hero-top h1 {
+    max-inline-size: 28ch;
+    font-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.05rem);
+    margin-block-end: 1.05rem;
+  }
+
+  .hero-bento {
+    grid-template-columns: minmax(19rem, 21rem) 1fr;
+    gap: 1.35rem;
+  }
+}
+
+/* Integrated Studio Portrait Card (no bulky footer slab) */
+.portrait-card {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  inline-size: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background-color: var(--bg-tinted);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-portrait);
+}
+
+@media (min-width: 46rem) {
+  .portrait-card {
+    justify-self: stretch;
+    inline-size: 100%;
+    aspect-ratio: auto;
+    min-block-size: 24rem;
+  }
+
+  .portrait-card .portrait-img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.portrait-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+
+.portrait-overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 4rem 1.25rem 1.15rem;
+  background: linear-gradient(
+    to top,
+    rgba(11, 14, 21, 0.92) 0%,
+    rgba(11, 14, 21, 0.64) 48%,
+    transparent 100%
+  );
+  color: #f9fafb;
+}
+
+.overlay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.22rem 0.62rem;
+  margin-block-end: 0.2rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f3f4f6;
+}
+
+.overlay-dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background-color: #df9bb0;
+}
+
+.overlay-name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.overlay-role {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #d1d5db;
+}
+
+/* Right Bento Panel (About + Links + Highlights) */
+.about-bento {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: clamp(1.2rem, 1rem + 1vw, 1.65rem);
+  border-radius: 1.35rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 58rem) {
+  .about-bento {
+    padding: 1.3rem 1.45rem;
+    gap: 1rem;
+  }
+
+  .about-bento .hero-bio {
+    font-size: 1.02rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .about-bento .highlight-cell {
+    padding: 0.78rem 0.95rem;
+  }
+}
+
+.about-copy {
+  min-inline-size: 0;
+}
+
+.about-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rose-accent);
+  margin-block-end: 0.6rem;
+}
+
+.hero-bio {
+  max-inline-size: 62ch;
+  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.08rem);
+  color: var(--text-secondary);
+  margin-block-end: 1.15rem;
 }
 
 .hero-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 1.25rem;
+  gap: 0.25rem 1.15rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--text-muted);
 }
 
 .hero-links a {
   display: inline-flex;
   align-items: center;
-  min-block-size: 2.2rem;
+  min-block-size: 2.15rem;
   text-decoration: none;
   border-block-end: 1px solid var(--border-subtle);
   transition: color 0.16s ease, border-color 0.16s ease;
@@ -443,52 +597,6 @@ a {
 .hero-links a:hover {
   color: var(--accent);
   border-color: var(--accent);
-}
-
-.hero-links .sep {
-  color: var(--border-strong);
-}
-
-/* Studio Portrait Showcase */
-.portrait-frame {
-  margin: 0;
-  justify-self: center;
-  inline-size: min(100%, 21.5rem);
-  border-radius: 1.15rem;
-  overflow: hidden;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-portrait);
-}
-
-.portrait-img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 10%;
-}
-
-.portrait-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--bg-surface);
-  border-block-start: 1px solid var(--border-subtle);
-}
-
-.caption-title {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.caption-alias {
-  font-weight: 600;
-  color: var(--rose-accent);
 }
 
 .hide-xs {
@@ -501,43 +609,43 @@ a {
   }
 }
 
-.caption-meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-/* Highlights Strip */
+/* Embedded Highlights Grid inside About Bento */
 .highlights-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 1px;
-  margin-block: 3rem 0;
-  border-radius: 0.85rem;
+  margin-block: 0;
+  border-radius: 0.9rem;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background-color: var(--border-subtle);
 }
 
+@media (min-width: 22rem) {
+  .highlights-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .highlight-cell {
   min-inline-size: 0;
-  padding: 1.05rem 1.2rem;
-  background-color: var(--bg-surface);
+  padding: 0.95rem 1.05rem;
+  background-color: var(--bg-tinted);
 }
 
 .highlight-cell dt {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-block-end: 0.3rem;
+  margin-block-end: 0.25rem;
 }
 
 .highlight-cell dd {
   margin: 0;
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -1151,36 +1259,28 @@ dialog[open] {
     animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
   }
 
-  .hero-content h1 {
+  .hero-top h1 {
     animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
   }
 
-  .hero-bio {
+  .hero-actions {
     animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
   }
 
-  .hero-actions {
-    animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  .portrait-card {
+    animation: portraitReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
   }
 
-  .hero-links {
-    animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
-  }
-
-  .portrait-frame {
-    animation: portraitReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
-  }
-
-  .highlights-bar {
-    animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 330ms both;
+  .about-bento {
+    animation: fadeUpSoft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
   }
 
   .portrait-img {
     transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .portrait-frame:hover .portrait-img {
-    scale: 1.025;
+  .portrait-card:hover .portrait-img {
+    scale: 1.03;
   }
 
   .btn,
@@ -1364,34 +1464,44 @@ dialog[open] {
   }
 
   .hero {
-    padding-block: 1.5rem 2.2rem;
+    padding-block: 1.35rem 2.15rem;
   }
 
-  .hero-layout {
-    gap: 1.75rem;
+  .hero-shell {
+    gap: 1.35rem;
   }
 
-  .portrait-frame {
-    inline-size: min(100%, 22rem);
+  .hero-bento {
+    gap: 1.15rem;
   }
 
   .hero-kicker {
     font-size: 0.76rem;
-    margin-block-end: 0.6rem;
+    margin-block-end: 0.55rem;
   }
 
-  .hero-content h1 {
+  .hero-top h1 {
     font-size: clamp(1.85rem, 1.4rem + 2vw, 2.35rem);
-    margin-block-end: 0.85rem;
+    margin-block-end: 1rem;
   }
 
   .hero-bio {
-    font-size: 0.96rem;
-    margin-block-end: 1.3rem;
+    font-size: 0.95rem;
+    margin-block-end: 1rem;
   }
 
-  .highlights-bar {
-    margin-block-start: 1.85rem;
+  .about-bento {
+    padding: 1.15rem;
+    gap: 1.1rem;
+    border-radius: 1.15rem;
+  }
+
+  .portrait-card {
+    border-radius: 1.15rem;
+  }
+
+  .portrait-overlay {
+    padding: 3.25rem 1.05rem 1rem;
   }
 
   .section {
@@ -1522,22 +1632,18 @@ dialog[open] {
 }
 
 @media (min-width: 22rem) and (max-width: 41.99rem) {
-  .highlights-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .highlight-cell {
-    padding: 0.85rem 0.9rem;
+    padding: 0.8rem 0.85rem;
   }
 
   .highlight-cell dt {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     margin-block-end: 0.2rem;
   }
 
   .highlight-cell dd {
-    font-size: 0.83rem;
-    line-height: 1.38;
+    font-size: 0.82rem;
+    line-height: 1.35;
   }
 }
 
